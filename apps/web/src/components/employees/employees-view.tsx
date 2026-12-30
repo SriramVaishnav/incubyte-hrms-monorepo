@@ -5,6 +5,7 @@ import { DownloadIcon, PlusIcon } from "lucide-react"
 
 import { useEmployeeDialogs } from "@/components/employees/employee-dialogs"
 import { EmployeeTable } from "@/components/employees/employee-table"
+import { ImportDialog } from "@/components/employees/import-dialog"
 import { Pagination } from "@/components/employees/pagination"
 import { SearchBox } from "@/components/employees/search-box"
 import { FilterSelect } from "@/components/form/filter-select"
@@ -60,6 +61,7 @@ export function EmployeesView() {
                 <DownloadIcon /> Export
               </a>
             </Button>
+            <ImportDialog />
             <Button onClick={add}>
               <PlusIcon /> Add employee
             </Button>
