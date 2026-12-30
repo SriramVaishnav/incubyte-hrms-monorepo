@@ -18,7 +18,9 @@ export default async function AppLayout({
         userName={session.user.name ?? "Account"}
         userEmail={session.user.email ?? ""}
       />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
+        {children}
+      </main>
     </>
   )
 }

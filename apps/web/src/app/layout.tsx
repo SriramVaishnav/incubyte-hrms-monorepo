@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
+import { SiteFooter } from "@/components/layout/site-footer"
 import { Providers } from "@/components/providers"
 import "./globals.css"
 
@@ -24,8 +25,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">
-        <Providers>{children}</Providers>
+      <body className="flex min-h-svh flex-col">
+        <Providers>
+          {children}
+          <SiteFooter />
+        </Providers>
       </body>
     </html>
   )

@@ -48,7 +48,11 @@ export function Providers({ children }: { children: ReactNode }) {
     >
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>{children}</TooltipProvider>
-        <Toaster position="bottom-right" />
+        <Toaster
+          position="bottom-right"
+          offset={{ bottom: 56, right: 24 }}
+          mobileOffset={{ bottom: 56 }}
+        />
       </QueryClientProvider>
     </ThemeProvider>
   )
