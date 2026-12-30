@@ -31,3 +31,28 @@ TEST_DATABASE_URL="postgres://postgres:postgres@localhost:5433/postgres?sslmode=
 ```
 
 Database tests are skipped when `TEST_DATABASE_URL` is not set.
+
+## Web
+
+Needs Node 24+ and the API running.
+
+```sh
+cd apps/web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and choose "Try the demo". Without `RESEND_API_KEY`, sign up codes are printed in the API log.
+
+```sh
+npm test
+npm run test:e2e
+```
+
+Browser tests use your installed Chrome and need both apps running with seeded data.
+
+## Deploy
+
+- API: `render.yaml` is a Render blueprint. Use the direct Neon connection string for `DATABASE_URL`. Migrations run on start.
+- Web: import the repo in Vercel with root directory `apps/web`, then set `API_URL`, `NEXTAUTH_URL` and `NEXTAUTH_SECRET`.
