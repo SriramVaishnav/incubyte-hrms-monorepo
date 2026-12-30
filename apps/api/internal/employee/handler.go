@@ -20,6 +20,8 @@ func NewHandler(store *Store) *Handler {
 func (h *Handler) Routes(router chi.Router) {
 	router.Get("/", respond.Handle(h.list))
 	router.Post("/", respond.Handle(h.create))
+	router.Get("/export", respond.Handle(h.exportCSV))
+	router.Post("/import", respond.Handle(h.importCSV))
 	router.Route("/{id}", func(router chi.Router) {
 		router.Get("/", respond.Handle(withID(h.store.Get)))
 		router.Put("/", respond.Handle(h.update))
