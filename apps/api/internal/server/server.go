@@ -6,6 +6,7 @@ import (
 
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/apperr"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/employee"
+	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/insight"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/reference"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/respond"
 	"github.com/go-chi/chi/v5"
@@ -33,6 +34,7 @@ func NewRouter(pool *pgxpool.Pool) http.Handler {
 	router.Route("/api/v1", func(router chi.Router) {
 		router.Get("/reference", reference.Handler(pool))
 		router.Route("/employees", employee.NewHandler(employee.NewStore(pool)).Routes)
+		router.Route("/insights", insight.NewHandler(insight.NewStore(pool)).Routes)
 	})
 
 	return router
