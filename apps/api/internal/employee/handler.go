@@ -25,6 +25,8 @@ func (h *Handler) Routes(router chi.Router) {
 		router.Put("/", respond.Handle(h.update))
 		router.Post("/deactivate", respond.Handle(withID(h.store.Deactivate)))
 		router.Post("/reactivate", respond.Handle(withID(h.store.Reactivate)))
+		router.Get("/salaries", respond.Handle(withID(h.store.SalaryHistory)))
+		router.Post("/salaries", respond.Handle(h.changeSalary))
 	})
 }
 
