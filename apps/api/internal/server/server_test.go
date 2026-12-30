@@ -20,7 +20,7 @@ func TestRouter(t *testing.T) {
 		{"wrong method", http.MethodPost, "/health", http.StatusMethodNotAllowed, `{"error":"method not allowed"}`},
 	}
 
-	router := NewRouter()
+	router := NewRouter(nil)
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			recorder := httptest.NewRecorder()

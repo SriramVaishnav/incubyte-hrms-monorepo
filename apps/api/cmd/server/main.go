@@ -47,7 +47,7 @@ func run() error {
 
 	httpServer := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           server.NewRouter(),
+		Handler:           server.NewRouter(pool),
 		ReadHeaderTimeout: readHeaderTimeout,
 	}
 
