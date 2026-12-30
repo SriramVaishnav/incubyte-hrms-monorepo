@@ -10,8 +10,10 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/auth"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/config"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/database"
+	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/mailer"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/server"
 )
 
@@ -36,6 +38,10 @@ func run() error {
 		return err
 	}
 
+	if err := cfg.ValidateServer(); err != nil {
+		return err
+	}
+
 	pool, err := database.Connect(ctx, cfg.DatabaseURL)
 	if err != nil {
 		return err
@@ -47,7 +53,7 @@ func run() error {
 
 	httpServer := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           server.NewRouter(pool),
+		Handler:           server.NewRouter(pool, auth.NewTokens(cfg.AuthSecret), newCodeSender(cfg), cfg.AuthSecret),
 		ReadHeaderTimeout: readHeaderTimeout,
 	}
 
@@ -68,4 +74,12 @@ func run() error {
 		defer cancel()
 		return httpServer.Shutdown(shutdownCtx)
 	}
+}
+
+func newCodeSender(cfg config.Config) auth.CodeSender {
+	if cfg.ResendAPIKey == "" {
+		slog.Warn("RESEND_API_KEY is not set, verification codes are only logged")
+		return mailer.Log{}
+	}
+	return mailer.NewResend(cfg.ResendAPIKey, cfg.EmailFrom)
 }

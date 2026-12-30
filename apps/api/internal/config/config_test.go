@@ -2,6 +2,7 @@ package config
 
 import (
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -39,6 +40,27 @@ func TestFromEnv(t *testing.T) {
 			}
 			if got != tt.want {
 				t.Errorf("config = %+v, want %+v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestValidateServer(t *testing.T) {
+	strongSecret := strings.Repeat("s", minSecretLength)
+	tests := []struct {
+		name    string
+		config  Config
+		wantErr error
+	}{
+		{"complete", Config{AuthSecret: strongSecret, ResendAPIKey: "key", EmailFrom: "hr@acme.example"}, nil},
+		{"email is optional", Config{AuthSecret: strongSecret}, nil},
+		{"short secret", Config{AuthSecret: "short"}, ErrWeakAuthSecret},
+		{"missing sender", Config{AuthSecret: strongSecret, ResendAPIKey: "key"}, ErrMissingEmailFrom},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if err := tt.config.ValidateServer(); !errors.Is(err, tt.wantErr) {
+				t.Errorf("error = %v, want %v", err, tt.wantErr)
 			}
 		})
 	}

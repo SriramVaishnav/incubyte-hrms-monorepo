@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/apperr"
+	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/auth"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/employee"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/insight"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/reference"
@@ -16,7 +17,7 @@ import (
 
 const requestTimeout = 30 * time.Second
 
-func NewRouter(pool *pgxpool.Pool) http.Handler {
+func NewRouter(pool *pgxpool.Pool, tokens *auth.Tokens, sender auth.CodeSender, codeSecret string) http.Handler {
 	router := chi.NewRouter()
 	router.Use(middleware.RequestID)
 	router.Use(middleware.Logger)
@@ -32,9 +33,13 @@ func NewRouter(pool *pgxpool.Pool) http.Handler {
 
 	router.Get("/health", handleHealth)
 	router.Route("/api/v1", func(router chi.Router) {
-		router.Get("/reference", reference.Handler(pool))
-		router.Route("/employees", employee.NewHandler(employee.NewStore(pool)).Routes)
-		router.Route("/insights", insight.NewHandler(insight.NewStore(pool)).Routes)
+		router.Route("/auth", auth.NewHandler(auth.NewService(pool, tokens, sender, codeSecret)).Routes)
+		router.Group(func(router chi.Router) {
+			router.Use(tokens.Require)
+			router.Get("/reference", reference.Handler(pool))
+			router.Route("/employees", employee.NewHandler(employee.NewStore(pool)).Routes)
+			router.Route("/insights", insight.NewHandler(insight.NewStore(pool)).Routes)
+		})
 	})
 
 	return router
