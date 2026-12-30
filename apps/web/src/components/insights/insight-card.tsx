@@ -44,7 +44,7 @@ export function InsightCard<Result>({
 
   return (
     <Card className={className}>
-      <CardHeader>
+      <CardHeader className="max-sm:grid-cols-1!">
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
         {action && (
