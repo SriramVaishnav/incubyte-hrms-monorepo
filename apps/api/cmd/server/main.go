@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/config"
+	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/database"
 	"github.com/SriramVaishnav/incubyte-hrms-monorepo/apps/api/internal/server"
 )
 
@@ -32,6 +33,15 @@ func run() error {
 
 	cfg, err := config.Load()
 	if err != nil {
+		return err
+	}
+
+	pool, err := database.Connect(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	if err := database.Migrate(pool); err != nil {
 		return err
 	}
 
