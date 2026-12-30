@@ -1,5 +1,7 @@
 "use client"
 
+import { Building2Icon, GlobeIcon, LayersIcon } from "lucide-react"
+
 import { FilterSelect } from "@/components/form/filter-select"
 import { useReferenceData } from "@/hooks/use-reference-data"
 import { useUrlFilters } from "@/hooks/use-url-filters"
@@ -13,6 +15,7 @@ export function ScopeFilters() {
   return (
     <>
       <FilterSelect
+        icon={Building2Icon}
         label="Department"
         anyLabel="All departments"
         value={filters.get("department")}
@@ -20,6 +23,7 @@ export function ScopeFilters() {
         onChange={(department) => setFilters({ department })}
       />
       <FilterSelect
+        icon={GlobeIcon}
         label="Country"
         anyLabel="All countries"
         value={filters.get("country")}
@@ -27,6 +31,7 @@ export function ScopeFilters() {
         onChange={(country) => setFilters({ country })}
       />
       <FilterSelect
+        icon={LayersIcon}
         label="Level"
         anyLabel="All levels"
         value={filters.get("level")}

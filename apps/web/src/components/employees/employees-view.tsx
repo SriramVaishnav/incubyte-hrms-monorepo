@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback } from "react"
-import { DownloadIcon, PlusIcon } from "lucide-react"
+import { DownloadIcon, PlusIcon, UserCheckIcon } from "lucide-react"
 
 import { useEmployeeDialogs } from "@/components/employees/employee-dialogs"
 import { EmployeeTable } from "@/components/employees/employee-table"
@@ -74,6 +74,7 @@ export function EmployeesView() {
         </div>
         <ScopeFilters />
         <FilterSelect
+          icon={UserCheckIcon}
           label="Status"
           anyLabel="Active"
           value={filters.get("status")}
