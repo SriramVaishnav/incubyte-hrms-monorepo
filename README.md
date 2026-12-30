@@ -2,6 +2,10 @@
 
 Salary management for HR teams. Go API, Next.js frontend, Postgres.
 
+Live: https://incubyte-hrms.sriramvaishnav.com (choose "Try the demo")
+
+The API runs on a free server that sleeps when idle, so the first sign in can take about a minute.
+
 - `apps/api` - Go API
 - `apps/web` - Next.js app
 
