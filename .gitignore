@@ -1,4 +1,7 @@
-docs/
+docs/*
+!docs/requirements.md
+!docs/architecture.md
+!docs/kt.md
 node_modules/
 .next/
 out/

@@ -8,6 +8,7 @@ The API runs on a free server that sleeps when idle, so the first sign in can ta
 
 - `apps/api` - Go API
 - `apps/web` - Next.js app
+- `docs` - [requirements](docs/requirements.md), [architecture](docs/architecture.md), [decisions](docs/kt.md)
 
 ## API
 
