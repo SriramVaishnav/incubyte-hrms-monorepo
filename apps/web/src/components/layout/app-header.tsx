@@ -33,7 +33,7 @@ export function AppHeader({ userName, userEmail }: AppHeaderProps) {
     <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link href="/insights" aria-label="ACME HRMS home">
-          <Logo className="max-sm:[&]:text-[0]" />
+          <Logo isCompact />
         </Link>
         <nav className="flex h-full items-center gap-1" aria-label="Main">
           {NAVIGATION.map(({ href, label }) => {

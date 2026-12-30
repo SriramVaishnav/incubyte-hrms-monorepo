@@ -43,7 +43,7 @@ function describePeers(employee: Employee, peers: Overview | undefined) {
     return "Not enough peers to compare"
   }
   const difference = (employee.annualAmountUsd / peers.medianUsd - 1) * 100
-  return `${formatSignedPercent(difference)} vs median of ${formatCount(peers.headcount)} peers`
+  return `${formatSignedPercent(difference)} vs the ${formatCount(peers.headcount)} people in this group`
 }
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
@@ -143,7 +143,7 @@ export function EmployeeDetail({ id }: { id: number }) {
           detail={peers && `Rates from ${formatDate(peers.ratesAsOf)}`}
         />
         <Stat
-          label="Peer median"
+          label="Same role, level and country"
           value={peers && formatUsd(peers.medianUsd)}
           detail={peers && describePeers(employee, peers)}
         />

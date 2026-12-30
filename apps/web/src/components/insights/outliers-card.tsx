@@ -21,7 +21,7 @@ function OutlierRow({ outlier }: { outlier: Outlier }) {
     <li>
       <Link
         href={`/employees/${outlier.employeeId}`}
-        className="-mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex items-center justify-between gap-4 rounded-md px-2 py-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{outlier.fullName}</p>
@@ -62,7 +62,7 @@ export function OutliersCard({ scope }: { scope: string }) {
           />
         ) : (
           <>
-            <ul className="max-h-112 overflow-y-auto px-2">
+            <ul className="-mx-2 max-h-112 overflow-y-auto">
               {outliers
                 .slice(0, isExpanded ? undefined : PREVIEW_COUNT)
                 .map((outlier) => (

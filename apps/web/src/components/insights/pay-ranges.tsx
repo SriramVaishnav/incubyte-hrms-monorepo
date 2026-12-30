@@ -80,7 +80,7 @@ export function PayRanges({ scope }: { scope: string }) {
         }
         const highest = Math.max(...groups.map(({ p90Usd }) => p90Usd))
         return (
-          <ul className="space-y-2">
+          <ul className="flex h-full flex-col justify-between gap-2">
             {groups.map((group) => (
               <li
                 key={group.key}

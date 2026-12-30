@@ -53,13 +53,10 @@ function GenderGapContent({ gap }: { gap: GenderGap }) {
         <BarChart data={gap.levels} barGap={2} margin={{ left: 0, right: 0 }}>
           <CartesianGrid vertical={false} />
           <XAxis
-            dataKey="label"
+            dataKey="code"
             tickLine={false}
             axisLine={false}
             interval={0}
-            tickFormatter={(label: string) =>
-              label === "Vice President" ? "VP" : label.slice(0, 9)
-            }
           />
           <YAxis
             width={48}
@@ -70,6 +67,7 @@ function GenderGapContent({ gap }: { gap: GenderGap }) {
           <ChartTooltip
             content={
               <ChartTooltipContent
+                labelFormatter={(_, payload) => payload[0]?.payload.label}
                 formatter={(amount, name) => (
                   <span className="flex w-full justify-between gap-4 tabular-nums">
                     <span className="text-muted-foreground">
@@ -81,7 +79,7 @@ function GenderGapContent({ gap }: { gap: GenderGap }) {
               />
             }
           />
-          <ChartLegend content={<ChartLegendContent />} />
+          <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
           <Bar
             dataKey="womenMedianUsd"
             fill="var(--color-womenMedianUsd)"

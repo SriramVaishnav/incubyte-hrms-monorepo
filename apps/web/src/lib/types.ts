@@ -123,6 +123,7 @@ export type GenderGap = {
   adjustedGapPercent: number | null
   comparedPeople: number
   levels: {
+    code: string
     label: string
     womenMedianUsd: number | null
     menMedianUsd: number | null

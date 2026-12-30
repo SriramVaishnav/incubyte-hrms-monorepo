@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils"
 
-export function Logo({ className }: { className?: string }) {
+type LogoProps = { className?: string; isCompact?: boolean }
+
+export function Logo({ className, isCompact = false }: LogoProps) {
   return (
     <span
       className={cn(
@@ -17,7 +19,9 @@ export function Logo({ className }: { className?: string }) {
           className="stroke-primary-foreground"
         />
       </svg>
-      ACME HRMS
+      <span className={cn("whitespace-nowrap", isCompact && "max-sm:sr-only")}>
+        ACME HRMS
+      </span>
     </span>
   )
 }

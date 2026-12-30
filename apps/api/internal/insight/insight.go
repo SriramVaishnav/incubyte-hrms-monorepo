@@ -74,6 +74,7 @@ type GenderGap struct {
 }
 
 type GenderGapByJobLevel struct {
+	Code           string   `json:"code"`
 	Label          string   `json:"label"`
 	WomenMedianUSD *float64 `json:"womenMedianUsd" db:"women_median_usd"`
 	MenMedianUSD   *float64 `json:"menMedianUsd" db:"men_median_usd"`
@@ -198,6 +199,7 @@ func (s *Store) GenderGap(ctx context.Context, scope Scope) (GenderGap, error) {
 	}
 	gap.Levels, err = queryAll[GenderGapByJobLevel](ctx, s.pool, `
 		SELECT
+			job_levels.code AS code,
 			job_levels.name AS label,
 			percentile_cont(0.5) WITHIN GROUP (ORDER BY annual_amount_usd) FILTER (WHERE gender = 'female')::float8 AS women_median_usd,
 			percentile_cont(0.5) WITHIN GROUP (ORDER BY annual_amount_usd) FILTER (WHERE gender = 'male')::float8 AS men_median_usd

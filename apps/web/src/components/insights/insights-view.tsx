@@ -41,7 +41,7 @@ export function InsightsView() {
         )}
       </div>
       <OverviewStats scope={scope} />
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <PayrollBreakdown scope={scope} />
         <PayRanges scope={scope} />
         <GenderGapCard scope={scope} />

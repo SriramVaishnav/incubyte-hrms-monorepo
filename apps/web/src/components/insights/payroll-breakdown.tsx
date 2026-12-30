@@ -75,6 +75,7 @@ export function PayrollBreakdown({ scope }: { scope: string }) {
       query={query}
       action={
         <Tabs
+          className="max-sm:mt-3"
           value={dimension}
           onValueChange={(value) => setDimension(value as BreakdownDimension)}
         >

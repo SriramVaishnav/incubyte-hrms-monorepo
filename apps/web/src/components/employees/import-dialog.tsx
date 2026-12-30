@@ -37,6 +37,10 @@ const TEMPLATE = [
 
 const TEMPLATE_URL = `data:text/csv;charset=utf-8,${encodeURIComponent(TEMPLATE)}`
 
+function countEmployees(count: number) {
+  return `${formatCount(count)} ${count === 1 ? "employee" : "employees"}`
+}
+
 function uploadCsv(file: File, isDryRun: boolean) {
   return apiRequest<ImportResult>(`employees/import?dryRun=${isDryRun}`, {
     method: "POST",
@@ -142,7 +146,7 @@ function ImportForm({ onClose }: { onClose: () => void }) {
     mutationFn: (chosen: File) => uploadCsv(chosen, false),
     onSuccess: async (result) => {
       await queryClient.invalidateQueries()
-      toast.success(`${formatCount(result.imported)} employees added`)
+      toast.success(`${countEmployees(result.imported)} added`)
       onClose()
     },
   })
@@ -177,7 +181,7 @@ function ImportForm({ onClose }: { onClose: () => void }) {
         {isReady && (
           <p className="flex items-center gap-2 text-sm">
             <CircleCheckIcon className="size-4 text-primary" />
-            {formatCount(result.validRows)} employees ready to add
+            {countEmployees(result.validRows)} ready to add
           </p>
         )}
       </div>

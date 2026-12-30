@@ -47,10 +47,14 @@ export function InsightCard<Result>({
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
-        {action && <CardAction>{action}</CardAction>}
+        {action && (
+          <CardAction className="max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-3 max-sm:justify-self-start">
+            {action}
+          </CardAction>
+        )}
       </CardHeader>
       <CardContent
-        className={cn("transition-opacity", isPlaceholderData && "opacity-60")}
+        className={cn("flex-1 transition-opacity", isPlaceholderData && "opacity-60")}
       >
         {renderContent()}
       </CardContent>
